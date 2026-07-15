@@ -2,17 +2,16 @@ from flask import Flask, request, jsonify, render_template
 from flask_cors import CORS
 
 app = Flask(__name__)
-
 CORS(app)
 
 
-# Abre a página HTML
+# Página principal
 @app.route("/")
-def inicio():
+def home():
     return render_template("clube-linha-de-fogo.html")
 
 
-# Login de demonstração
+# Login livre para estudo
 @app.route("/login", methods=["POST"])
 def login():
 
@@ -21,19 +20,18 @@ def login():
     email = dados.get("email")
     senha = dados.get("senha")
 
-    print("Novo login:")
-    print("Email:", email)
-    print("Senha:", senha)
+    # Aceita qualquer coisa digitada
+    if email and senha:
+        return jsonify({
+            "sucesso": True,
+            "mensagem": "Login autorizado"
+        })
 
-    # Aceita qualquer login (apenas estudo)
     return jsonify({
-        "sucesso": True
+        "sucesso": False,
+        "mensagem": "Preencha os campos"
     })
 
 
 if __name__ == "__main__":
-    app.run(
-        host="0.0.0.0",
-        port=5000,
-        debug=True
-    )
+    app.run(host="0.0.0.0", port=5000)

@@ -542,7 +542,7 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
     const senha = document.getElementById('senha').value.trim();
 
     try {
-        const resposta = await fetch("http://127.0.0.1:5000/login", {
+        const resposta = await fetch("/login", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
